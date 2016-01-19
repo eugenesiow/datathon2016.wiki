@@ -24,12 +24,12 @@ We select the `<main>` node which includes the list of elements.
 
 1. We now have a NodeList but we would like to return our results as an array which will be serialised to a JSON array. We can use the map function of arrays and call a mapper function to do this mapping. This is our mapper function that takes in each node element in the NodeList and returns an Object with an id that is taken from the 'href' section of the link and removes the '/streams/' part of the url so its just the id and the name which is the inner text within the `<a>` tag.
 
-	function mapper(el) {
-		  return {
-		  id: $(el).attr("href").replace("/streams/",""),
-		  name: el.innerText
-		}
-	}> 
+		function mapper(el) {
+			  return {
+			  id: $(el).attr("href").replace("/streams/",""),
+			  name: el.innerText
+			}
+		}> 
 
 2. 
 
