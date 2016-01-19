@@ -24,22 +24,57 @@ We select the `<main>` node which includes the list of elements.
 
 1. We now have a NodeList but we would like to return our results as an array which will be serialised to a JSON array. We can use the map function of arrays and call a mapper function to do this mapping. This is our mapper function that takes in each node element in the NodeList and returns an Object with an id that is taken from the 'href' section of the link and removes the '/streams/' part of the url so its just the id and the name which is the inner text within the `<a>` tag.
 
-		function mapper(el) {
-			  return {
-			  id: $(el).attr("href").replace("/streams/",""),
-			  name: el.innerText
-			}
-		}> 
+	```javascript
+	function mapper(el) {
+		  return {
+		  id: $(el).attr("href").replace("/streams/",""),
+		  name: el.innerText
+		}
+	}> 
+	```
 
-2. 
+2. Next we need to call the mapper function to format our NodeList and map it to an array.
 
-[webobservatory.me]:http://webobservatory.me/
-[No-IP]:http://www.noip.com/free
-[Duck DNS]:http://www.duckdns.org/
-[yDNS]:https://ydns.eu/
-[Free DNS]:https://freedns.afraid.org/
-[DtDNS]:https://www.dtdns.com/
-[No-IP client]:https://www.noip.com/download?page=linux
-[NAT]:https://en.wikipedia.org/wiki/Network_address_translation
-[DHCP]:https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol
-[Southampton Web Observatory]:https://webobservatory.soton.ac.uk/
+	```javascript
+	[].map.call($$("span.stream-title a",$0),mapper)
+	```
+
+##Retrieving the list of elements
+
+1. Finally we want to retrieve the list of elements and one way that Chrome provides is using the `copy()` function to copy the data to the clipboard.
+
+	```javascript
+	var data = [].map.call($$("span.stream-title a",$0),mapper)
+	copy(JSON.stringify(data))
+	```
+
+2. This is the full code of our scraping pipeline which will copy a JSON array of objects to the clipboard.
+
+	```javascript
+	function mapper(el) {
+		return {
+		  id: $(el).attr("href").replace("/streams/",""),
+		  name: el.innerText
+		}
+	}
+	var data = [].map.call($$("span.stream-title a",$0),mapper)
+	copy(JSON.stringify(data))
+	```
+
+3. Paste the data on the clipboard into a text editor and it should look something like this:
+
+	```javascript
+	[
+		{
+			"id": "YGLdn6xVynIm3aMlNYKo",
+			"name": "89154"
+		},
+		...
+		{
+			"id": "ZGYmKDKVMxTDxrx6agWa",
+			"name": "Weather Dump"
+		}
+	]
+	```
+
+Next we will learn how to grab the latest updates from each of these things with javascript. Remember to paste and save your data somewhere.
