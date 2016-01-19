@@ -2,7 +2,7 @@ This tutorial continues from the previous where we have scraped data.sparkfun.co
 
 ##The Javascript Code
 
-The javascript code and environment to run it can be found on jsfiddle [here](https://jsfiddle.net/eugenesiow/q1dfha47/).
+The javascript code and environment to run it can be found on jsfiddle [here](https://jsfiddle.net/eugenesiow/q1dfha47/). Remember to paste the array that you retrieved from your previous tutorial into the `var things`.
 
 ```javascript
 $(document).ready(function() {
@@ -31,5 +31,6 @@ $(document).ready(function() {
 <div id="results"></div>
 ```
 
-##What is happening?
+##What is Next?
 
+In the next workshop, we will learn how to clean and prepare data.
